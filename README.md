@@ -1,5 +1,12 @@
 # Rappi Lockers challenge
 
+## Environment
+
+Session handling (see `lib/session.ts`) uses JWT in a cookie and requires:
+
+- **`SESSION_SECRET`** (required in production): Secret used to sign and verify the session JWT. Use a long, random string (e.g. 32+ characters).
+- **`SESSION_MAX_AGE`** (optional): Session lifetime in seconds. Defaults to 7 days (604800) if unset.
+
 ## Getting Started
 
 First, run the development server:
