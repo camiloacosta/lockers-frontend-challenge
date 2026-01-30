@@ -1,5 +1,5 @@
-import { SignJWT, jwtVerify, type JWTPayload } from "jose"
 import { cookies } from "next/headers"
+import { jwtVerify, SignJWT, type JWTPayload } from "jose"
 import { z } from "zod"
 
 import { Session, UserRole } from "@/modules/shared"
