@@ -1,0 +1,34 @@
+# AGENTS.md
+
+## Stack
+
+Next.js 16 (App Router), React 19, TypeScript, Tailwind 4, shadcn/ui, Zod, JWT (jose)
+
+## Commands
+
+- Install: `npm install`
+- Dev: `npm run dev`
+- Build: `npm run build`
+- Lint: `npm run lint`
+- Format: `npm run format`
+
+## Structure
+
+- `app/` - Next.js pages and routes
+- `modules/` - Feature modules (domain-driven)
+- `lib/` - Core utilities (session, action-response, zod)
+- `shared/ui/` - Reusable UI components (shadcn/ui)
+
+## Code Style
+
+- No semicolons, double quotes, 2-space indent
+- Import order: React > Next.js > Built-ins > Third-party > `@/` > Relative
+- Server Components by default, `"use client"` when needed
+- Server Actions with `"use server"`
+
+## Patterns
+
+- `ActionResponse<TData, TErrors>` for server actions
+- `cn()` utility for conditional classes
+- Zod for validation with structured error parsing
+- JWT sessions in HTTP-only cookies
