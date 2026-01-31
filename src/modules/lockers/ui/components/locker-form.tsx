@@ -1,3 +1,6 @@
+import { useActionState } from "react"
+import { Loader2Icon } from "lucide-react"
+
 import { cn } from "@/lib/utils"
 import {
   Button,
@@ -14,12 +17,16 @@ import {
 export function LockerForm({
   className,
   onCancel,
+  onSubmit,
 }: {
   className?: string
   onCancel?: () => void
+  onSubmit: (prevState: unknown, formData: FormData) => void
 }) {
+  const [, formAction, isPending] = useActionState(onSubmit, undefined)
+
   return (
-    <form className={cn(className)}>
+    <form className={cn(className)} action={formAction}>
       <FieldGroup>
         <FieldSet>
           <FieldLegend>Locker details</FieldLegend>
@@ -69,7 +76,7 @@ export function LockerForm({
                 <FieldLabel htmlFor="locker-latitude">Latitude</FieldLabel>
                 <Input
                   id="locker-latitude"
-                  name="coordinates.latitude"
+                  name="latitude"
                   placeholder="-90 to 90"
                   step="any"
                   min={-90}
@@ -80,7 +87,7 @@ export function LockerForm({
                 <FieldLabel htmlFor="locker-longitude">Longitude</FieldLabel>
                 <Input
                   id="locker-longitude"
-                  name="coordinates.longitude"
+                  name="longitude"
                   placeholder="-180 to 180"
                   step="any"
                   min={-180}
@@ -93,6 +100,7 @@ export function LockerForm({
         <Field>
           <div className="flex justify-end gap-2 mt-4">
             <Button
+              disabled={isPending}
               type="button"
               variant="outline"
               size="sm"
@@ -100,8 +108,9 @@ export function LockerForm({
             >
               Cancel
             </Button>
-            <Button type="submit" size="sm">
-              Create locker
+            <Button type="submit" size="sm" disabled={isPending}>
+              {isPending && <Loader2Icon className="w-4 h-4 animate-spin" />}
+              Save
             </Button>
           </div>
         </Field>
