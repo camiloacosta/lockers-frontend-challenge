@@ -19,9 +19,6 @@ type SessionPayload = z.infer<typeof sessionPayloadSchema>
 
 function getSecret(): Uint8Array {
   const secret = process.env.SESSION_SECRET
-  if (process.env.NODE_ENV === "production" && !secret) {
-    throw new Error("SESSION_SECRET is required in production")
-  }
   if (!secret) {
     throw new Error("SESSION_SECRET is not set")
   }
