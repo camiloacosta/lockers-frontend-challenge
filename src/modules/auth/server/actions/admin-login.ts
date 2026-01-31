@@ -5,7 +5,7 @@ import { z } from "zod"
 
 import { actionError } from "@/lib/action-response"
 import { createSession } from "@/lib/session"
-import { UserRole } from "@/modules/shared"
+import { UserRole } from "@/modules/shared/types"
 
 const adminLoginSchema = z.object({
   username: z.string().trim().min(1, "Username is required"),

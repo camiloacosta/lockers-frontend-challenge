@@ -32,3 +32,4 @@ Next.js 16 (App Router), React 19, TypeScript, Tailwind 4, shadcn/ui, Zod, JWT (
 - `cn()` utility for conditional classes
 - Zod for validation with structured error parsing
 - JWT sessions in HTTP-only cookies
+- Barrel files (`index.ts`) for subfolders within modules (e.g., `domain/`, `ui/`), but not for the module root itself

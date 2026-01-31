@@ -1,7 +1,7 @@
 import { redirect } from "next/navigation"
 
 import { hasRole } from "@/lib/session"
-import { UserRole } from "@/modules/shared"
+import { UserRole } from "@/modules/shared/types"
 
 export default async function AdminPage() {
   const isAdmin = await hasRole(UserRole.ADMIN)
