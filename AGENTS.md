@@ -37,3 +37,18 @@ Next.js 16 (App Router), React 19, TypeScript, Tailwind 4, shadcn/ui, Zod, JWT (
 - Zod for validation with structured error parsing
 - JWT sessions in HTTP-only cookies
 - Barrel files (`index.ts`) for subfolders within modules (e.g., `domain/`, `ui/`), but not for the module root itself
+
+## Use Cases (Application Layer)
+
+Use cases orchestrate business logic by coordinating domain entities and repositories. They are framework-agnostic and contain application-level business rules.
+
+**When to use:**
+- Multiple repositories involved
+- Complex business rules beyond simple CRUD
+- Logic reused across multiple entry points
+
+**When to skip:**
+- Simple CRUD operations (call repository directly from server action)
+- Single repository call with no additional logic
+
+**Location:** `src/modules/<module>/use-cases/`
