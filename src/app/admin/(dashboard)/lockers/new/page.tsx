@@ -2,7 +2,7 @@
 
 import { useRouter } from "next/navigation"
 
-import { LockerForm } from "@/modules/lockers/ui/components/locker-form"
+import { LockerForm } from "@/modules/lockers/ui"
 import {
   Dialog,
   DialogContent,
