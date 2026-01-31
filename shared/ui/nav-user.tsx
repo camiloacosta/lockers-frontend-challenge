@@ -1,5 +1,6 @@
 "use client"
 
+import Link from "next/link"
 import { ChevronsUpDown, LogOut } from "lucide-react"
 
 import {
@@ -72,9 +73,11 @@ export function NavUser({
               </div>
             </DropdownMenuLabel>
             <DropdownMenuSeparator />
-            <DropdownMenuItem>
-              <LogOut />
-              Log out
+            <DropdownMenuItem asChild>
+              <Link href="/admin/logout" prefetch={false}>
+                <LogOut />
+                Log out
+              </Link>
             </DropdownMenuItem>
           </DropdownMenuContent>
         </DropdownMenu>

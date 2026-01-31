@@ -95,7 +95,11 @@ export async function createSession(input: CreateSessionInput): Promise<void> {
   })
 }
 
-export async function deleteSession(): Promise<void> {
+export interface DeleteSessionInput {
+  path: string
+}
+
+export async function deleteSession(input: DeleteSessionInput): Promise<void> {
   const cookieStore = await cookies()
-  cookieStore.set(COOKIE_NAME, "", { maxAge: 0, path: "/" })
+  cookieStore.set(COOKIE_NAME, "", { maxAge: 0, path: input.path })
 }
