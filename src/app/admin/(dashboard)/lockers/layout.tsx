@@ -1,7 +1,7 @@
 import Link from "next/link"
 import { PlusIcon } from "lucide-react"
 
-import { Button } from "@/shared/ui/components/button"
+import { Button } from "@/modules/shared/ui"
 
 export default function LockersLayout({
   children,

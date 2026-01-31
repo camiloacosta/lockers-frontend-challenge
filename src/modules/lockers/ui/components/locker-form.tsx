@@ -1,6 +1,6 @@
 import { cn } from "@/lib/utils"
-import { Button } from "@/shared/ui/components/button"
 import {
+  Button,
   Field,
   FieldDescription,
   FieldGroup,
@@ -8,8 +8,8 @@ import {
   FieldLegend,
   FieldSeparator,
   FieldSet,
-} from "@/shared/ui/components/field"
-import { Input } from "@/shared/ui/components/input"
+  Input,
+} from "@/modules/shared/ui"
 
 export function LockerForm({
   className,

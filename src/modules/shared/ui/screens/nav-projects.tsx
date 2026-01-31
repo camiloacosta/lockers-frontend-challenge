@@ -9,7 +9,7 @@ import {
   SidebarMenu,
   SidebarMenuButton,
   SidebarMenuItem,
-} from "@/shared/ui/components/sidebar"
+} from "../components"
 
 export function NavMain({
   items,

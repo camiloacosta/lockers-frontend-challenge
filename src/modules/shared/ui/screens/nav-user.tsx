@@ -7,21 +7,17 @@ import {
   Avatar,
   AvatarFallback,
   AvatarImage,
-} from "@/shared/ui/components/avatar"
-import {
   DropdownMenu,
   DropdownMenuContent,
   DropdownMenuItem,
   DropdownMenuLabel,
   DropdownMenuSeparator,
   DropdownMenuTrigger,
-} from "@/shared/ui/components/dropdown-menu"
-import {
   SidebarMenu,
   SidebarMenuButton,
   SidebarMenuItem,
   useSidebar,
-} from "@/shared/ui/components/sidebar"
+} from "../components"
 
 export function NavUser({
   user,

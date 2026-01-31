@@ -3,11 +3,7 @@
 import { useRouter } from "next/navigation"
 
 import { LockerForm } from "@/modules/lockers/ui"
-import {
-  Dialog,
-  DialogContent,
-  DialogTitle,
-} from "@/shared/ui/components/dialog"
+import { Dialog, DialogContent, DialogTitle } from "@/modules/shared/ui"
 
 export default function NewLockerPage() {
   const router = useRouter()

@@ -16,8 +16,12 @@ Next.js 16 (App Router), React 19, TypeScript, Tailwind 4, shadcn/ui, Zod, JWT (
 
 - `src/app/` - Next.js pages and routes
 - `src/modules/` - Feature modules (domain-driven)
+  - `shared/ui/components/` - shadcn/ui components
+  - `shared/ui/screens/` - Reusable screen components
+  - `shared/ui/hooks/` - Shared hooks
+  - `shared/types/` - Shared types
+  - `shared/value-objects/` - Shared value objects
 - `src/lib/` - Core utilities (session, action-response, zod)
-- `src/shared/ui/` - Reusable UI components (shadcn/ui)
 
 ## Code Style
 

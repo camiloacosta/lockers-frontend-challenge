@@ -4,7 +4,7 @@ import { redirect } from "next/navigation"
 
 import { getSession } from "@/lib/session"
 import { adminLogin } from "@/modules/auth/server/actions/admin-login"
-import { LoginForm } from "@/shared/ui/login-form"
+import { LoginForm } from "@/modules/shared/ui"
 
 export default async function AdminLoginPage() {
   const session = await getSession()

@@ -13,9 +13,9 @@
   "iconLibrary": "lucide",
   "rtl": false,
   "aliases": {
-    "components": "@/shared/ui",
-    "ui": "@/shared/ui/components",
-    "hooks": "@/shared/hooks",
+    "components": "@/modules/shared/ui/screens",
+    "ui": "@/modules/shared/ui/components",
+    "hooks": "@/modules/shared/hooks",
     "utils": "@/lib/utils",
     "lib": "@/lib"
   },

@@ -10,9 +10,9 @@ import {
   SidebarHeader,
   SidebarMenuButton,
   SidebarRail,
-} from "@/shared/ui/components/sidebar"
-import { NavMain } from "@/shared/ui/nav-projects"
-import { NavUser } from "@/shared/ui/nav-user"
+} from "../components/sidebar"
+import { NavMain } from "./nav-projects"
+import { NavUser } from "./nav-user"
 
 const data = {
   user: {

@@ -1,18 +1,16 @@
-import { AppSidebar } from "@/shared/ui/app-sidebar"
 import {
+  AppSidebar,
   Breadcrumb,
   BreadcrumbItem,
   BreadcrumbLink,
   BreadcrumbList,
   BreadcrumbPage,
   BreadcrumbSeparator,
-} from "@/shared/ui/components/breadcrumb"
-import { Separator } from "@/shared/ui/components/separator"
-import {
+  Separator,
   SidebarInset,
   SidebarProvider,
   SidebarTrigger,
-} from "@/shared/ui/components/sidebar"
+} from "@/modules/shared/ui"
 
 export default function Page({ children }: { children: React.ReactNode }) {
   return (

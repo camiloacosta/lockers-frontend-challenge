@@ -4,8 +4,7 @@ import { useActionState } from "react"
 import { Package } from "lucide-react"
 
 import { cn } from "@/lib/utils"
-import { Button } from "@/shared/ui/components/button"
-import { Field, FieldContent, FieldLabel } from "@/shared/ui/components/field"
+import { Button, Field, FieldContent, FieldLabel } from "../components"
 
 export interface LoginFormProps {
   action: (initialState: unknown, formData: FormData) => Promise<unknown>
