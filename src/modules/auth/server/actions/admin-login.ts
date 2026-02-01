@@ -4,6 +4,7 @@ import { redirect } from "next/navigation"
 import { z } from "zod"
 
 import { actionError } from "@/lib/action-response"
+import { normalizeZodErrors } from "@/lib/zod-errors"
 import { createSession } from "@/lib/session"
 import { UserRole } from "@/modules/shared/types"
 
@@ -17,8 +18,7 @@ export async function adminLogin(_: unknown, formData: FormData) {
   })
 
   if (!result.success) {
-    // @todo use actual errors from the schema
-    return actionError({ username: "username is required" })
+    return actionError(normalizeZodErrors(result.error))
   }
 
   const { username } = result.data

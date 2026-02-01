@@ -1,10 +1,11 @@
 "use server"
 
 import { revalidatePath } from "next/cache"
-import z from "zod"
+import { z } from "zod"
 
 import { getAppContext } from "@/infra/get-app-context"
 import { actionError, actionSuccess } from "@/lib/action-response"
+import { normalizeZodErrors } from "@/lib/zod-errors"
 
 const createLockerSchema = z.object({
   name: z.string().trim().min(1, "Name is required"),
@@ -34,13 +35,7 @@ export const createLocker = async (_: unknown, formData: FormData) => {
   })
 
   if (!result.success) {
-    // @todo improve errors handling from the schema
-    return actionError({
-      name: result.error.issues[0]?.message,
-      address: result.error.issues[1]?.message,
-      coordinates: result.error.issues[2]?.message,
-      slots: result.error.issues[3]?.message,
-    })
+    return actionError(normalizeZodErrors(result.error))
   }
 
   const appContext = await getAppContext()

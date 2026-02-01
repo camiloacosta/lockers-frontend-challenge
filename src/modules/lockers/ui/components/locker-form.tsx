@@ -2,7 +2,7 @@
 
 import { zodResolver } from "@hookform/resolvers/zod"
 import { Controller, useForm, type Resolver } from "react-hook-form"
-import z from "zod"
+import { z } from "zod"
 
 import {
   Field,
