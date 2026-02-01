@@ -4,13 +4,13 @@ import { AccessCode } from "../value-objects/access-code"
 
 export enum OrderStatus {
   // The order is being processed
-  IN_PROGRESS = "in_progress",
+  IN_PROGRESS = "IN_PROGRESS",
 
   // The order has been delivered to the locker
-  DELIVERED = "delivered",
+  DELIVERED = "DELIVERED",
 
   // The order has been completed and the locker is free
-  COMPLETED = "completed",
+  COMPLETED = "COMPLETED",
 }
 
 export interface Order {
@@ -21,5 +21,5 @@ export interface Order {
   coordinates: Coordinates
   lockerId: LockerId
   lockerSlot: number
-  accessCode: AccessCode
+  accessCode: AccessCode | null
 }
