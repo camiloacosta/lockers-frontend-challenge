@@ -22,7 +22,16 @@ export function AdminLockerDetailsScreen({ locker }: { locker: LockerItem }) {
       >
         <DialogTitle>Locker: {locker.name}</DialogTitle>
         <div className="mt-4">
-          <LockerForm />
+          <LockerForm
+            defaultValues={{
+              name: locker.name,
+              address: locker.address,
+              coordinates: locker.coordinates,
+              slots: locker.slots,
+            }}
+            onSubmit={() => {}}
+            disabled
+          />
         </div>
       </DialogContent>
     </Dialog>

@@ -1,5 +1,6 @@
 "use server"
 
+import { revalidatePath } from "next/cache"
 import z from "zod"
 
 import { getAppContext } from "@/infra/get-app-context"
@@ -44,5 +45,6 @@ export const createLocker = async (_: unknown, formData: FormData) => {
 
   const appContext = await getAppContext()
   const locker = await appContext.lockerRepository.create(result.data)
+  revalidatePath("/admin/lockers")
   return actionSuccess({ lockerId: locker.id.value })
 }

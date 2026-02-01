@@ -1,12 +1,12 @@
 "use client"
 
-import { useActionState } from "react"
+import { startTransition, useActionState } from "react"
 import { useRouter } from "next/navigation"
 import { Loader2Icon } from "lucide-react"
 
 import { Button, Dialog, DialogContent, DialogTitle } from "@/modules/shared/ui"
 import { createLocker } from "../../server"
-import { LockerForm } from "../components/locker-form"
+import { LockerForm, type LockerFormValues } from "../components/locker-form"
 
 export function AdminNewLockerScreen() {
   const router = useRouter()
@@ -15,14 +15,27 @@ export function AdminNewLockerScreen() {
     router.back()
   }
 
-  const handleSubmit = async (prevState: unknown, formData: FormData) => {
+  const handleFormAction = async (prevState: unknown, formData: FormData) => {
     const result = await createLocker(prevState, formData)
     if (result.ok) {
       router.push("/admin/lockers")
     }
+    return result
   }
 
-  const [, formAction, isPending] = useActionState(handleSubmit, undefined)
+  const [, formAction, isPending] = useActionState(handleFormAction, undefined)
+
+  const handleSubmit = (data: LockerFormValues) => {
+    const formData = new FormData()
+    formData.set("name", data.name)
+    formData.set("address", data.address)
+    formData.set("latitude", String(data.coordinates.latitude))
+    formData.set("longitude", String(data.coordinates.longitude))
+    formData.set("slots", String(data.slots))
+    startTransition(() => {
+      formAction(formData)
+    })
+  }
 
   return (
     <Dialog open>
@@ -32,9 +45,8 @@ export function AdminNewLockerScreen() {
         onEscapeKeyDown={handleClose}
       >
         <DialogTitle>New Locker</DialogTitle>
-        <form className="mt-4" action={formAction}>
-          <LockerForm />
-
+        <div className="mt-4">
+          <LockerForm formId="new-locker-form" onSubmit={handleSubmit} />
           <div className="flex justify-end gap-2 mt-4">
             <Button
               disabled={isPending}
@@ -45,12 +57,17 @@ export function AdminNewLockerScreen() {
             >
               Cancel
             </Button>
-            <Button type="submit" size="sm" disabled={isPending}>
+            <Button
+              form="new-locker-form"
+              type="submit"
+              size="sm"
+              disabled={isPending}
+            >
               {isPending && <Loader2Icon className="w-4 h-4 animate-spin" />}
               Save
             </Button>
           </div>
-        </form>
+        </div>
       </DialogContent>
     </Dialog>
   )

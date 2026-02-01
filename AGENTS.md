@@ -2,7 +2,7 @@
 
 ## Stack
 
-Next.js 16 (App Router), React 19, TypeScript, Tailwind 4, shadcn/ui, Zod, JWT (jose)
+Next.js 16 (App Router), React 19, TypeScript, Tailwind 4, shadcn/ui, React Hook Form, Zod, JWT (jose)
 
 ## Commands
 
@@ -50,6 +50,13 @@ Next.js 16 (App Router), React 19, TypeScript, Tailwind 4, shadcn/ui, Zod, JWT (
 - **Use DTOs for client data**: Create plain object interfaces (e.g., `LockerListItem`) in server actions when data needs to reach the client
 - **Transform in server actions**: Map domain entities to plain objects before returning to pages/components
 
+### Forms
+
+- **React Hook Form + Zod**: Use `useForm` with `zodResolver` for form state and client-side validation. See [shadcn React Hook Form docs](https://ui.shadcn.com/docs/forms/react-hook-form).
+- **Field pattern**: Wrap each controlled input in `Controller` from React Hook Form. Use `Field`, `FieldLabel`, and `FieldError` from shared UI. Set `data-invalid={fieldState.invalid}` on `Field` and `aria-invalid` on the input for accessibility.
+- **Server Actions**: When the Server Action expects `FormData` (e.g. via `useActionState`), build `FormData` from validated values in the form's `onSubmit` callback and call the action's formAction manually with `formAction(prevState, formData)`.
+- **Form id pattern**: Use `id` on the form and `form` on the submit button when the button lives outside the form element (e.g. in a dialog footer).
+
 ### Repository Methods
 
 - Use domain-friendly names: `list()` over `findAll()`, `get()` over `findById()`
@@ -61,11 +68,13 @@ Next.js 16 (App Router), React 19, TypeScript, Tailwind 4, shadcn/ui, Zod, JWT (
 Use cases orchestrate business logic by coordinating domain entities and repositories. They are framework-agnostic and contain application-level business rules.
 
 **When to use:**
+
 - Multiple repositories involved
 - Complex business rules beyond simple CRUD
 - Logic reused across multiple entry points
 
 **When to skip:**
+
 - Simple CRUD operations (call repository directly from server action)
 - Single repository call with no additional logic
 
