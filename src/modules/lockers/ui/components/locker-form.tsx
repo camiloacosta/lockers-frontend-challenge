@@ -11,7 +11,6 @@ import {
   FieldGroup,
   FieldLabel,
   FieldLegend,
-  FieldSeparator,
   FieldSet,
   Input,
 } from "@/modules/shared/ui"
@@ -61,7 +60,9 @@ export function LockerForm({
   return (
     <form
       id={formId}
-      onSubmit={disabled ? (e) => e.preventDefault() : form.handleSubmit(onSubmit)}
+      onSubmit={
+        disabled ? (e) => e.preventDefault() : form.handleSubmit(onSubmit)
+      }
     >
       <FieldGroup>
         <FieldSet>
@@ -121,7 +122,6 @@ export function LockerForm({
             />
           </FieldGroup>
         </FieldSet>
-        <FieldSeparator />
         <FieldSet>
           <FieldLegend>Address</FieldLegend>
           <FieldDescription>
