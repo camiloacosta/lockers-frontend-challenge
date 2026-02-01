@@ -31,6 +31,17 @@ const create = async (input: CreateLockerInput) => {
   return toDomain(record)
 }
 
+const list = async () => {
+  const records = await db.locker.findMany({
+    orderBy: {
+      createdAt: "asc",
+    },
+  })
+
+  return records.map(toDomain)
+}
+
 export const prismaLockerRepository: LockerRepository = {
   create,
+  list,
 }

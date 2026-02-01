@@ -10,4 +10,5 @@ export interface CreateLockerInput {
 
 export interface LockerRepository {
   create(input: CreateLockerInput): Promise<Locker>
+  list(): Promise<Locker[]>
 }

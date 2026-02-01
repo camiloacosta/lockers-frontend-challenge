@@ -21,6 +21,12 @@ Next.js 16 (App Router), React 19, TypeScript, Tailwind 4, shadcn/ui, Zod, JWT (
   - `shared/ui/hooks/` - Shared hooks
   - `shared/types/` - Shared types
   - `shared/value-objects/` - Shared value objects
+  - `<module>/contracts/` - Repository interfaces
+  - `<module>/domain/` - Entities and value objects
+  - `<module>/server/actions/` - Server actions
+  - `<module>/ui/components/` - Module-specific components
+  - `<module>/ui/screens/` - Module-specific screens (e.g., tables, lists)
+- `src/infra/` - Infrastructure (database, repository implementations)
 - `src/lib/` - Core utilities (session, action-response, zod)
 
 ## Code Style
@@ -37,6 +43,18 @@ Next.js 16 (App Router), React 19, TypeScript, Tailwind 4, shadcn/ui, Zod, JWT (
 - Zod for validation with structured error parsing
 - JWT sessions in HTTP-only cookies
 - Barrel files (`index.ts`) for subfolders within modules (e.g., `domain/`, `ui/`), but not for the module root itself
+
+### Data Transfer
+
+- **Domain entities stay server-side**: Classes like value objects (`LockerId`, `Coordinates`) cannot be serialized to Client Components
+- **Use DTOs for client data**: Create plain object interfaces (e.g., `LockerListItem`) in server actions when data needs to reach the client
+- **Transform in server actions**: Map domain entities to plain objects before returning to pages/components
+
+### Repository Methods
+
+- Use domain-friendly names: `list()` over `findAll()`, `get()` over `findById()`
+- Repository implementations live in `src/infra/repositories/`
+- Contracts (interfaces) live in `src/modules/<module>/contracts/`
 
 ## Use Cases (Application Layer)
 

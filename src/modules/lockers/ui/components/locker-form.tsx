@@ -1,3 +1,5 @@
+"use client"
+
 import { useActionState } from "react"
 import { Loader2Icon } from "lucide-react"
 

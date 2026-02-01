@@ -1,6 +1,7 @@
 import Link from "next/link"
 import { PlusIcon } from "lucide-react"
 
+import { LockerListTable } from "@/modules/lockers/ui"
 import { Button } from "@/modules/shared/ui"
 
 export default function LockersLayout({
@@ -23,6 +24,10 @@ export default function LockersLayout({
               Add Locker
             </Link>
           </Button>
+        </div>
+
+        <div className="container md:max-w-3xl mx-auto py-10">
+          <LockerListTable />
         </div>
       </div>
     </>
