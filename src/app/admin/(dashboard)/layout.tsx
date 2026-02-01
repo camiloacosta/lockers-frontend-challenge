@@ -1,3 +1,5 @@
+import { redirect } from "next/navigation"
+
 import {
   AppSidebar,
   Breadcrumb,
@@ -11,8 +13,13 @@ import {
   SidebarProvider,
   SidebarTrigger,
 } from "@/modules/shared/ui"
+import { hasRole } from "@/lib/session"
+import { UserRole } from "@/modules/shared/types"
 
-export default function Page({ children }: { children: React.ReactNode }) {
+export default async function Page({ children }: { children: React.ReactNode }) {
+  const isAdmin = await hasRole(UserRole.ADMIN)
+  if (!isAdmin) redirect("/admin/login")
+
   return (
     <SidebarProvider>
       <AppSidebar />
