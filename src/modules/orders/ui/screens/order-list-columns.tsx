@@ -4,7 +4,7 @@ import { ColumnDef } from "@tanstack/react-table"
 
 import { Button } from "@/modules/shared/ui"
 import { OrderStatus } from "../../domain"
-import { completeOrderAction } from "../../server"
+import { deliverOrderAction } from "../../server"
 import { OrderListItem } from "../../types"
 
 const statusLabels: Record<OrderStatus, string> = {
@@ -56,12 +56,12 @@ export const columns: ColumnDef<OrderListItem>[] = [
       return (
         <form
           action={async (formData) => {
-            await completeOrderAction(undefined, formData)
+            await deliverOrderAction(undefined, formData)
           }}
         >
           <input type="hidden" name="orderId" value={order.id} />
           <Button type="submit" size="xs" variant="outline">
-            Complete
+            Mark as delivered
           </Button>
         </form>
       )

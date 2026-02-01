@@ -1,7 +1,7 @@
 import { AppContext } from "@/modules/shared/types"
 import { AccessCode, OrderId, OrderStatus } from "../domain"
 
-export async function completeOrder(
+export async function deliverOrder(
   ctx: AppContext,
   orderId: OrderId,
 ): Promise<void> {
@@ -11,10 +11,10 @@ export async function completeOrder(
   }
 
   if (order.status !== OrderStatus.IN_PROGRESS) {
-    throw new Error("Order can only be completed when in progress")
+    throw new Error("Order can only be marked as delivered when in progress")
   }
 
-  await ctx.orderRepository.updateStatus(orderId, OrderStatus.COMPLETED)
+  await ctx.orderRepository.updateStatus(orderId, OrderStatus.DELIVERED)
   const accessCode = AccessCode.generate()
   await ctx.orderRepository.setAccessCode(orderId, accessCode)
 }
