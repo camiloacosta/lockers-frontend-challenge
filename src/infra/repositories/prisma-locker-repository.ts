@@ -41,7 +41,18 @@ const list = async () => {
   return records.map(toDomain)
 }
 
+const get = async (id: LockerId) => {
+  const record = await db.locker.findUnique({
+    where: {
+      id: id.value,
+    },
+  })
+
+  return record ? toDomain(record) : null
+}
+
 export const prismaLockerRepository: LockerRepository = {
   create,
   list,
+  get,
 }

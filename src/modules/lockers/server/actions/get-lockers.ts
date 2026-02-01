@@ -1,22 +1,12 @@
 "use server"
 
 import { getAppContext } from "@/infra/get-app-context"
+import { LockerItem } from "../../types"
 
-export interface LockerListItem {
-  id: string
-  name: string
-  address: string
-  coordinates: {
-    latitude: number
-    longitude: number
-  }
-  slots: number
-}
-
-export const getLockers = async (): Promise<LockerListItem[]> => {
+export const getLockers = async (): Promise<LockerItem[]> => {
   const appContext = await getAppContext()
   const lockers = await appContext.lockerRepository.list()
-  
+
   return lockers.map((locker) => ({
     id: locker.id.value,
     name: locker.name,

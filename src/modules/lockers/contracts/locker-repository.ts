@@ -1,5 +1,5 @@
 import { Coordinates } from "@/modules/shared/value-objects"
-import { Locker } from "../domain"
+import { Locker, LockerId } from "../domain"
 
 export interface CreateLockerInput {
   name: string
@@ -11,4 +11,5 @@ export interface CreateLockerInput {
 export interface LockerRepository {
   create(input: CreateLockerInput): Promise<Locker>
   list(): Promise<Locker[]>
+  get(id: LockerId): Promise<Locker | null>
 }

@@ -3,9 +3,9 @@
 import Link from "next/link"
 import { ColumnDef } from "@tanstack/react-table"
 
-import { LockerListItem } from "@/modules/lockers/server/actions/get-lockers"
+import { LockerItem } from "../../types"
 
-export const columns: ColumnDef<LockerListItem>[] = [
+export const columns: ColumnDef<LockerItem>[] = [
   {
     accessorKey: "address",
     header: "Address",
