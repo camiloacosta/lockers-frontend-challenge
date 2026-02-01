@@ -1,3 +1,3 @@
 export * from "./actions/create-locker"
-export * from "./actions/get-lockers"
-export * from "./actions/get-locker"
+export * from "./queries/get-lockers"
+export * from "./queries/get-locker"
