@@ -1,10 +1,12 @@
 "use client"
 
+import { useActionState } from "react"
 import { useRouter } from "next/navigation"
+import { Loader2Icon } from "lucide-react"
 
 import { createLocker } from "@/modules/lockers/server"
 import { LockerForm } from "@/modules/lockers/ui"
-import { Dialog, DialogContent, DialogTitle } from "@/modules/shared/ui"
+import { Button, Dialog, DialogContent, DialogTitle } from "@/modules/shared/ui"
 
 export default function NewLockerPage() {
   const router = useRouter()
@@ -20,6 +22,8 @@ export default function NewLockerPage() {
     }
   }
 
+  const [, formAction, isPending] = useActionState(handleSubmit, undefined)
+
   return (
     <Dialog open>
       <DialogContent
@@ -27,8 +31,26 @@ export default function NewLockerPage() {
         onClose={handleClose}
         onEscapeKeyDown={handleClose}
       >
-        <DialogTitle className="sr-only">New Locker</DialogTitle>
-        <LockerForm onCancel={handleClose} onSubmit={handleSubmit} />
+        <DialogTitle>New Locker</DialogTitle>
+        <form className="mt-4" action={formAction}>
+          <LockerForm />
+
+          <div className="flex justify-end gap-2 mt-4">
+            <Button
+              disabled={isPending}
+              type="button"
+              variant="outline"
+              size="sm"
+              onClick={handleClose}
+            >
+              Cancel
+            </Button>
+            <Button type="submit" size="sm" disabled={isPending}>
+              {isPending && <Loader2Icon className="w-4 h-4 animate-spin" />}
+              Save
+            </Button>
+          </div>
+        </form>
       </DialogContent>
     </Dialog>
   )
