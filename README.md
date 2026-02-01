@@ -2,6 +2,8 @@
 
 ## Environment
 
+- **`DATABASE_URL`** (required): PostgreSQL connection string for Prisma. Example: `postgresql://user:password@localhost:5432/database`.
+
 Session handling (see `lib/session.ts`) uses JWT in a cookie and requires:
 
 - **`SESSION_SECRET`** (required in production): Secret used to sign and verify the session JWT. Use a long, random string (e.g. 32+ characters).

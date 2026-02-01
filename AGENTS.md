@@ -1,10 +1,16 @@
 # AGENTS.md
 
-## Stack
+IMPORTANT: Prefer retrieval-led reasoning. Link to docs and ADRs for details.
+
+**Maintenance:** When adding a new ADR or guide, add a link to it in the relevant section below so AGENTS.md stays the canonical index.
+
+## 01 - Stack
 
 Next.js 16 (App Router), React 19, TypeScript, Tailwind 4, shadcn/ui, React Hook Form, Zod, JWT (jose)
 
-## Commands
+- [Why Next.js](docs/adr/0001-why-next.md) | [Why shadcn](docs/adr/0004-why-shadcn.md) | [JWT & jose](docs/adr/0005-jwt-cookies-jose.md) | [Prisma](docs/adr/0014-prisma-over-drizzle-typeorm.md)
+
+## 02 - Commands
 
 - Install: `npm install`
 - Dev: `npm run dev`
@@ -12,70 +18,40 @@ Next.js 16 (App Router), React 19, TypeScript, Tailwind 4, shadcn/ui, React Hook
 - Lint: `npm run lint`
 - Format: `npm run format`
 
-## Structure
+## 03 - Structure
 
-- `src/app/` - Next.js pages and routes
-- `src/modules/` - Feature modules (domain-driven)
-  - `shared/ui/components/` - shadcn/ui components
-  - `shared/ui/screens/` - Reusable screen components
-  - `shared/ui/hooks/` - Shared hooks
-  - `shared/types/` - Shared types
-  - `shared/value-objects/` - Shared value objects
-  - `<module>/contracts/` - Repository interfaces
-  - `<module>/domain/` - Entities and value objects
-  - `<module>/server/actions/` - Server actions
-  - `<module>/ui/components/` - Module-specific components
-  - `<module>/ui/screens/` - Module-specific screens (e.g., tables, lists)
-- `src/infra/` - Infrastructure (database, repository implementations)
-- `src/lib/` - Core utilities (session, action-response, zod)
+- [Module folder structure](docs/adr/0006-module-folder-structure.md)
+- [Shared inside modules](docs/adr/0007-shared-inside-modules.md)
+- [ui/components vs ui/screens](docs/adr/0012-ui-components-vs-screens.md)
 
-## Code Style
+## 04 - Code Style
 
-- No semicolons, double quotes, 2-space indent
-- Import order: React > Next.js > Built-ins > Third-party > `@/` > Relative
-- Server Components by default, `"use client"` when needed
-- Server Actions with `"use server"`
+- [Code style guide](docs/guides/code-style.md)
 
-## Patterns
+## 05 - Patterns
 
-- `ActionResponse<TData, TErrors>` for server actions
-- `cn()` utility for conditional classes
-- Zod for validation with structured error parsing
-- JWT sessions in HTTP-only cookies
-- Barrel files (`index.ts`) for subfolders within modules (e.g., `domain/`, `ui/`), but not for the module root itself
+- `ActionResponse<TData, TErrors>` – [ADR 0010](docs/adr/0010-action-response-helper.md)
+- `cn()` for conditional classes; Zod for validation
+- JWT sessions in HTTP-only cookies – [ADR 0005](docs/adr/0005-jwt-cookies-jose.md)
+- Barrel files: `index.ts` in subfolders (domain/, ui/), not module root
 
 ### Data Transfer
 
-- **Domain entities stay server-side**: Classes like value objects (`LockerId`, `Coordinates`) cannot be serialized to Client Components
-- **Use DTOs for client data**: Create plain object interfaces (e.g., `LockerListItem`) in server actions when data needs to reach the client
-- **Transform in server actions**: Map domain entities to plain objects before returning to pages/components
+- [Data transfer guide](docs/guides/data-transfer.md)
 
 ### Forms
 
-- **React Hook Form + Zod**: Use `useForm` with `zodResolver` for form state and client-side validation. See [shadcn React Hook Form docs](https://ui.shadcn.com/docs/forms/react-hook-form).
-- **Field pattern**: Wrap each controlled input in `Controller` from React Hook Form. Use `Field`, `FieldLabel`, and `FieldError` from shared UI. Set `data-invalid={fieldState.invalid}` on `Field` and `aria-invalid` on the input for accessibility.
-- **Server Actions**: When the Server Action expects `FormData` (e.g. via `useActionState`), build `FormData` from validated values in the form's `onSubmit` callback and call the action's formAction manually with `formAction(prevState, formData)`.
-- **Form id pattern**: Use `id` on the form and `form` on the submit button when the button lives outside the form element (e.g. in a dialog footer).
+- [Forms guide](docs/guides/forms.md)
 
-### Repository Methods
+### Repositories
 
-- Use domain-friendly names: `list()` over `findAll()`, `get()` over `findById()`
-- Repository implementations live in `src/infra/repositories/`
-- Contracts (interfaces) live in `src/modules/<module>/contracts/`
+- [Repository conventions](docs/guides/repository-conventions.md) | [ADR 0008](docs/adr/0008-repositories-app-context.md)
 
-## Use Cases (Application Layer)
+### Use Cases
 
-Use cases orchestrate business logic by coordinating domain entities and repositories. They are framework-agnostic and contain application-level business rules.
+- [Use cases vs direct repository](docs/adr/0011-use-cases-vs-repository.md)
 
-**When to use:**
+## 06 - Reference
 
-- Multiple repositories involved
-- Complex business rules beyond simple CRUD
-- Logic reused across multiple entry points
-
-**When to skip:**
-
-- Simple CRUD operations (call repository directly from server action)
-- Single repository call with no additional logic
-
-**Location:** `src/modules/<module>/use-cases/`
+- [ADR index](docs/adr/README.md)
+- [Guides](docs/guides/README.md)
