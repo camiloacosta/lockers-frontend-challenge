@@ -17,6 +17,8 @@ Next.js 16 (App Router), React 19, TypeScript, Tailwind 4, shadcn/ui, React Hook
 - Build: `npm run build`
 - Lint: `npm run lint`
 - Format: `npm run format`
+- Test: `npm run test` / `npm run test:run` (Vitest; Docker required for integration)
+- E2E: `npm run test:e2e` / `npm run test:e2e:ui` (Playwright)
 
 ## 03 - Structure
 
@@ -50,6 +52,10 @@ Next.js 16 (App Router), React 19, TypeScript, Tailwind 4, shadcn/ui, React Hook
 ### Use Cases
 
 - [Use cases vs direct repository](docs/adr/0011-use-cases-vs-repository.md)
+
+### Testing
+
+- [Testing strategy](docs/adr/0015-testing-strategy.md) – Vitest (unit + integration), Playwright (E2E), Testcontainers (Postgres), `tests/utils/` and `tests/setup/`, `@test-utils` alias
 
 ## 06 - Reference
 

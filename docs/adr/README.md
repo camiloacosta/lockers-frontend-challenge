@@ -49,6 +49,7 @@ Each ADR uses this structure:
 | 0012 | [0012-ui-components-vs-screens.md](0012-ui-components-vs-screens.md) | ui/components vs ui/screens |
 | 0013 | [0013-adr-superseded-status.md](0013-adr-superseded-status.md) | How we supersede an ADR |
 | 0014 | [0014-prisma-over-drizzle-typeorm.md](0014-prisma-over-drizzle-typeorm.md) | Prisma over Drizzle and TypeORM |
+| 0015 | [0015-testing-strategy.md](0015-testing-strategy.md) | Testing strategy |
 
 ## Related guides
 
