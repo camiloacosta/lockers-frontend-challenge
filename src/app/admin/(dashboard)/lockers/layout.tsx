@@ -12,7 +12,7 @@ export default function LockersLayout({
   return (
     <>
       {children}
-      <div className="">
+      <div className="container mx-auto">
         <div className="flex justify-between">
           <div>
             <h1 className="text-2xl font-bold">Lockers</h1>
@@ -26,7 +26,7 @@ export default function LockersLayout({
           </Button>
         </div>
 
-        <div className="container md:max-w-3xl mx-auto py-10">
+        <div className="md:max-w-3xl mx-auto py-10">
           <LockerListTable />
         </div>
       </div>
