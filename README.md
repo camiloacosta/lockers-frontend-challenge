@@ -2,16 +2,38 @@
 
 ## Environment
 
-- **`DATABASE_URL`** (required): PostgreSQL connection string for Prisma. Example: `postgresql://user:password@localhost:5432/database`.
+Copy `.env.example` to `.env` and set the variables:
 
-Session handling (see `lib/session.ts`) uses JWT in a cookie and requires:
+| Variable | Required | Description |
+| -------- | -------- | ----------- |
+| `DATABASE_URL` | Yes | PostgreSQL connection string for Prisma. Must match the DB you run (see below). |
+| `POSTGRES_USER` | Docker DB only | Username for the Docker Compose Postgres service. Default `user`. |
+| `POSTGRES_PASSWORD` | Docker DB only | Password for the Docker Compose Postgres service. Default `password`. |
+| `POSTGRES_DB` | Docker DB only | Database name for the Docker Compose Postgres service. Default `database`. |
+| `SESSION_SECRET` | Yes | Secret for signing/verifying the session JWT. Use a long, random string (e.g. 32+ characters). |
+| `SESSION_MAX_AGE` | Yes | Session lifetime in seconds. Defaults to 604800 (7 days) if unset. |
 
-- **`SESSION_SECRET`** (required in production): Secret used to sign and verify the session JWT. Use a long, random string (e.g. 32+ characters).
-- **`SESSION_MAX_AGE`** (optional): Session lifetime in seconds. Defaults to 7 days (604800) if unset.
+## Database (Docker)
+
+To run only PostgreSQL with Docker Compose (no app in the compose):
+
+```bash
+docker compose up -d
+```
+
+The `db` service reads `POSTGRES_USER`, `POSTGRES_PASSWORD`, and `POSTGRES_DB` from `.env` (only used by Docker Compose for the container). Defaults are `user` / `password` / `database` on port `5432`. Set `DATABASE_URL=postgresql://user:password@localhost:5432/database` in your `.env` so the app connects to that DB (or use the same values as your `POSTGRES_*` vars).
+
+Apply migrations:
+
+```bash
+npm run db:migrate
+```
+
+To stop the database: `docker compose down`.
 
 ## Getting Started
 
-First, run the development server:
+With the database running and `.env` set, start the development server:
 
 ```bash
 npm run dev
