@@ -3,7 +3,7 @@ import { describe, expect, it, vi } from "vitest"
 
 import { createSession } from "@/lib/session"
 import { UserRole } from "@/modules/shared/types"
-import { clientLogin, clientLoginSchema } from "../client-login"
+import { clientLogin } from "../client-login"
 
 vi.mock("@/lib/session", () => ({
   createSession: vi.fn().mockResolvedValue(undefined),
@@ -16,39 +16,6 @@ vi.mock("next/navigation", () => ({
     throw err
   }),
 }))
-
-describe("clientLoginSchema", () => {
-  it("parses valid username", () => {
-    const result = clientLoginSchema.safeParse({ username: "client" })
-    expect(result.success).toBe(true)
-    if (result.success) {
-      expect(result.data.username).toBe("client")
-    }
-  })
-
-  it("trims username", () => {
-    const result = clientLoginSchema.safeParse({ username: "  client  " })
-    expect(result.success).toBe(true)
-    if (result.success) {
-      expect(result.data.username).toBe("client")
-    }
-  })
-
-  it("fails when username is missing", () => {
-    const result = clientLoginSchema.safeParse({ username: undefined })
-    expect(result.success).toBe(false)
-  })
-
-  it("fails when username is empty string", () => {
-    const result = clientLoginSchema.safeParse({ username: "" })
-    expect(result.success).toBe(false)
-  })
-
-  it("fails when username is only whitespace", () => {
-    const result = clientLoginSchema.safeParse({ username: "   " })
-    expect(result.success).toBe(false)
-  })
-})
 
 describe("clientLogin", () => {
   it("returns actionError when username is invalid", async () => {

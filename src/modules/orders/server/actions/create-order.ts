@@ -8,7 +8,7 @@ import { actionError, actionSuccess } from "@/lib/action-response"
 import { getSession } from "@/lib/session"
 import { normalizeZodErrors } from "@/lib/zod-errors"
 
-export const createOrderSchema = z.object({
+const createOrderSchema = z.object({
   address: z.string().trim().min(1, "Address is required"),
   lat: z.coerce
     .number()
@@ -20,8 +20,6 @@ export const createOrderSchema = z.object({
     .max(180, "Longitude must be between -180 and 180"),
   lockerId: z.uuid("Invalid locker").min(1, "Please select a locker"),
 })
-
-export type CreateOrderFormData = z.infer<typeof createOrderSchema>
 
 export async function createOrderAction(
   _: unknown,

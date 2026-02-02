@@ -8,7 +8,7 @@ import { createSession } from "@/lib/session"
 import { normalizeZodErrors } from "@/lib/zod-errors"
 import { UserRole } from "@/modules/shared/types"
 
-export const clientLoginSchema = z.object({
+const clientLoginSchema = z.object({
   username: z.string().trim().min(1, "Username is required"),
 })
 

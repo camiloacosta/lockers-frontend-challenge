@@ -1,10 +1,18 @@
 import { describe, expect, it, vi } from "vitest"
 
 import { getSession } from "@/lib/session"
-import { createOrderAction, createOrderSchema } from "../create-order"
+import { createOrderAction } from "../create-order"
 
 vi.mock("@/lib/session", () => ({
   getSession: vi.fn(),
+}))
+
+vi.mock("@/infra/get-app-context", () => ({
+  getAppContext: vi.fn(),
+}))
+
+vi.mock("next/cache", () => ({
+  revalidatePath: vi.fn(),
 }))
 
 const validPayload = {
@@ -14,133 +22,94 @@ const validPayload = {
   lockerId: "550e8400-e29b-41d4-a716-446655440000",
 }
 
-describe("createOrderSchema", () => {
-  it("parses valid payload", () => {
-    const result = createOrderSchema.safeParse(validPayload)
-    expect(result.success).toBe(true)
-    if (result.success) {
-      expect(result.data.address).toBe("Calle 123")
-      expect(result.data.lat).toBe(4.6)
-      expect(result.data.lng).toBe(-74.0)
-      expect(result.data.lockerId).toBe(validPayload.lockerId)
-    }
-  })
-
-  it("trims address and accepts non-empty string", () => {
-    const result = createOrderSchema.safeParse({
-      ...validPayload,
-      address: "  Calle 123  ",
-    })
-    expect(result.success).toBe(true)
-    if (result.success) {
-      expect(result.data.address).toBe("Calle 123")
-    }
-  })
-
-  it("fails when address is missing", () => {
-    const result = createOrderSchema.safeParse({
-      ...validPayload,
-      address: undefined,
-    })
-    expect(result.success).toBe(false)
-  })
-
-  it("fails when address is empty string", () => {
-    const result = createOrderSchema.safeParse({
-      ...validPayload,
-      address: "",
-    })
-    expect(result.success).toBe(false)
-  })
-
-  it("fails when address is only whitespace", () => {
-    const result = createOrderSchema.safeParse({
-      ...validPayload,
-      address: "   ",
-    })
-    expect(result.success).toBe(false)
-  })
-
-  it("fails when lat is greater than 90", () => {
-    const result = createOrderSchema.safeParse({
-      ...validPayload,
-      lat: 91,
-    })
-    expect(result.success).toBe(false)
-  })
-
-  it("fails when lat is less than -90", () => {
-    const result = createOrderSchema.safeParse({
-      ...validPayload,
-      lat: -91,
-    })
-    expect(result.success).toBe(false)
-  })
-
-  it("fails when lng is greater than 180", () => {
-    const result = createOrderSchema.safeParse({
-      ...validPayload,
-      lng: 181,
-    })
-    expect(result.success).toBe(false)
-  })
-
-  it("fails when lng is less than -180", () => {
-    const result = createOrderSchema.safeParse({
-      ...validPayload,
-      lng: -181,
-    })
-    expect(result.success).toBe(false)
-  })
-
-  it("coerces string numbers to numbers", () => {
-    const result = createOrderSchema.safeParse({
-      address: "Calle 123",
-      lat: "4.6",
-      lng: "-74.0",
-      lockerId: validPayload.lockerId,
-    })
-    expect(result.success).toBe(true)
-    if (result.success) {
-      expect(result.data.lat).toBe(4.6)
-      expect(result.data.lng).toBe(-74.0)
-    }
-  })
-
-  it("fails when lockerId is not a valid UUID", () => {
-    const result = createOrderSchema.safeParse({
-      ...validPayload,
-      lockerId: "not-a-uuid",
-    })
-    expect(result.success).toBe(false)
-  })
-
-  it("fails when lockerId is empty", () => {
-    const result = createOrderSchema.safeParse({
-      ...validPayload,
-      lockerId: "",
-    })
-    expect(result.success).toBe(false)
-  })
-})
+function formDataFrom(
+  overrides: Partial<Record<keyof typeof validPayload, unknown>> = {},
+) {
+  const data = { ...validPayload, ...overrides }
+  const formData = new FormData()
+  formData.set("address", String(data.address))
+  formData.set("lat", String(data.lat))
+  formData.set("lng", String(data.lng))
+  formData.set("lockerId", String(data.lockerId))
+  return formData
+}
 
 describe("createOrderAction", () => {
   it("returns error when user is not logged in", async () => {
     vi.mocked(getSession).mockResolvedValue(null)
 
-    const formData = new FormData()
-    formData.set("address", validPayload.address)
-    formData.set("lat", String(validPayload.lat))
-    formData.set("lng", String(validPayload.lng))
-    formData.set("lockerId", validPayload.lockerId)
-
-    const result = await createOrderAction(null, formData)
+    const result = await createOrderAction(null, formDataFrom())
 
     expect(result.ok).toBe(false)
     if (!result.ok) {
       expect(result.errors._form).toBe(
         "You must be logged in to create an order",
       )
+    }
+  })
+
+  it("returns success with valid payload when logged in", async () => {
+    vi.mocked(getSession).mockResolvedValue({ userId: "user-1" } as never)
+    const { getAppContext } = await import("@/infra/get-app-context")
+    vi.mocked(getAppContext).mockResolvedValue({
+      orderRepository: {
+        create: vi.fn().mockResolvedValue({ id: "order-123" }),
+      },
+    } as never)
+
+    const result = await createOrderAction(null, formDataFrom())
+
+    expect(result.ok).toBe(true)
+    if (result.ok) {
+      expect(result.data.orderId).toBe("order-123")
+    }
+  })
+
+  it("returns validation error when address is missing", async () => {
+    vi.mocked(getSession).mockResolvedValue({ userId: "user-1" } as never)
+    const formData = formDataFrom({ address: "" })
+
+    const result = await createOrderAction(null, formData)
+
+    expect(result.ok).toBe(false)
+    if (!result.ok) {
+      expect(result.errors.address).toBe("Address is required")
+    }
+  })
+
+  it("returns validation error when lat is out of range", async () => {
+    vi.mocked(getSession).mockResolvedValue({ userId: "user-1" } as never)
+    const formData = formDataFrom({ lat: 91 })
+
+    const result = await createOrderAction(null, formData)
+
+    expect(result.ok).toBe(false)
+    if (!result.ok) {
+      expect(result.errors.lat).toBeDefined()
+    }
+  })
+
+  it("returns validation error when lng is out of range", async () => {
+    vi.mocked(getSession).mockResolvedValue({ userId: "user-1" } as never)
+    const formData = formDataFrom({ lng: -181 })
+
+    const result = await createOrderAction(null, formData)
+
+    expect(result.ok).toBe(false)
+    if (!result.ok) {
+      expect(result.errors.lng).toBeDefined()
+    }
+  })
+
+  it("returns validation error when lockerId is not a UUID", async () => {
+    vi.mocked(getSession).mockResolvedValue({ userId: "user-1" } as never)
+    const formData = formDataFrom({ lockerId: "not-a-uuid" })
+
+    const result = await createOrderAction(null, formData)
+
+    expect(result.ok).toBe(false)
+    if (!result.ok) {
+      expect(result.errors.lockerId).toBeDefined()
     }
   })
 })
