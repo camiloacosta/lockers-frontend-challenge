@@ -33,25 +33,26 @@ Each ADR uses this structure:
 
 ## Index
 
-| #    | ADR                                                                        | Title                                                    |
-| ---- | -------------------------------------------------------------------------- | -------------------------------------------------------- |
-| 0001 | [0001-why-next.md](0001-why-next.md)                                       | Why Next.js                                              |
-| 0002 | [0002-one-app-client-admin.md](0002-one-app-client-admin.md)               | One app for client and admin                             |
-| 0003 | [0003-server-actions-vs-api.md](0003-server-actions-vs-api.md)             | Server Actions vs external API                           |
-| 0004 | [0004-why-shadcn.md](0004-why-shadcn.md)                                   | Why shadcn                                               |
-| 0005 | [0005-jwt-cookies-jose.md](0005-jwt-cookies-jose.md)                       | JWT in cookies and jose                                  |
-| 0006 | [0006-module-folder-structure.md](0006-module-folder-structure.md)         | Module folder structure                                  |
-| 0007 | [0007-shared-inside-modules.md](0007-shared-inside-modules.md)             | Move shared to modules/shared                            |
-| 0008 | [0008-repositories-app-context.md](0008-repositories-app-context.md)       | Repositories and App Context                             |
-| 0009 | [0009-actions-and-queries.md](0009-actions-and-queries.md)                 | Actions and queries                                      |
-| 0010 | [0010-action-response-helper.md](0010-action-response-helper.md)           | Action response helper                                   |
-| 0011 | [0011-use-cases-vs-repository.md](0011-use-cases-vs-repository.md)         | Use cases vs direct repository                           |
-| 0012 | [0012-ui-components-vs-screens.md](0012-ui-components-vs-screens.md)       | ui/components vs ui/screens                              |
-| 0013 | [0013-adr-superseded-status.md](0013-adr-superseded-status.md)             | How we supersede an ADR                                  |
-| 0014 | [0014-prisma-over-drizzle-typeorm.md](0014-prisma-over-drizzle-typeorm.md) | Prisma over Drizzle and TypeORM                          |
-| 0015 | [0015-testing-strategy.md](0015-testing-strategy.md)                       | Testing strategy                                         |
-| 0016 | [0016-single-session-cookie.md](0016-single-session-cookie.md)             | Single session cookie (no simultaneous client and admin) |
-| 0017 | [0017-dayjs-for-dates.md](0017-dayjs-for-dates.md)                         | dayjs for date formatting and manipulation               |
+| #    | ADR                                                                          | Title                                                    |
+| ---- | ---------------------------------------------------------------------------- | -------------------------------------------------------- |
+| 0001 | [0001-why-next.md](0001-why-next.md)                                         | Why Next.js                                              |
+| 0002 | [0002-one-app-client-admin.md](0002-one-app-client-admin.md)                 | One app for client and admin                             |
+| 0003 | [0003-server-actions-vs-api.md](0003-server-actions-vs-api.md)               | Server Actions vs external API                           |
+| 0004 | [0004-why-shadcn.md](0004-why-shadcn.md)                                     | Why shadcn                                               |
+| 0005 | [0005-jwt-cookies-jose.md](0005-jwt-cookies-jose.md)                         | JWT in cookies and jose                                  |
+| 0006 | [0006-module-folder-structure.md](0006-module-folder-structure.md)           | Module folder structure                                  |
+| 0007 | [0007-shared-inside-modules.md](0007-shared-inside-modules.md)               | Move shared to modules/shared                            |
+| 0008 | [0008-repositories-app-context.md](0008-repositories-app-context.md)         | Repositories and App Context                             |
+| 0009 | [0009-actions-and-queries.md](0009-actions-and-queries.md)                   | Actions and queries                                      |
+| 0010 | [0010-action-response-helper.md](0010-action-response-helper.md)             | Action response helper                                   |
+| 0011 | [0011-use-cases-vs-repository.md](0011-use-cases-vs-repository.md)           | Use cases vs direct repository                           |
+| 0012 | [0012-ui-components-vs-screens.md](0012-ui-components-vs-screens.md)         | ui/components vs ui/screens                              |
+| 0013 | [0013-adr-superseded-status.md](0013-adr-superseded-status.md)               | How we supersede an ADR                                  |
+| 0014 | [0014-prisma-over-drizzle-typeorm.md](0014-prisma-over-drizzle-typeorm.md)   | Prisma over Drizzle and TypeORM                          |
+| 0015 | [0015-testing-strategy.md](0015-testing-strategy.md)                         | Testing strategy                                         |
+| 0016 | [0016-single-session-cookie.md](0016-single-session-cookie.md)               | Single session cookie (no simultaneous client and admin) |
+| 0017 | [0017-dayjs-for-dates.md](0017-dayjs-for-dates.md)                           | dayjs for date formatting and manipulation               |
+| 0018 | [0018-lockers-distance-sort-in-app.md](0018-lockers-distance-sort-in-app.md) | Lockers distance sort in application (not in DB)         |
 
 ## Related guides
 
