@@ -113,6 +113,16 @@
   --sidebar-ring: oklch(0.556 0 0);
 }
 
+@keyframes order-detail-step-pulse {
+  0%,
+  100% {
+    filter: brightness(1);
+  }
+  50% {
+    filter: brightness(0.85);
+  }
+}
+
 @layer base {
   * {
     @apply border-border outline-ring/50;
