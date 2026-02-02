@@ -1,5 +1,5 @@
 import { LockerId } from "@/modules/lockers/domain"
-import { OrderRepository } from "@/modules/orders/contracts"
+import { CreateOrderInput, OrderRepository } from "@/modules/orders/contracts"
 import {
   AccessCode,
   Order,
@@ -51,6 +51,31 @@ const toDomainOrder = (from: OrderWithLockerRow): Order => {
     lockerId: LockerId.create(from.lockerId),
     lockerSlot: from.lockerSlot,
     accessCode: parseAccessCode(from.accessCode),
+  }
+}
+
+const create = async (input: CreateOrderInput): Promise<Order> => {
+  const record = await db.order.create({
+    data: {
+      userId: input.userId,
+      status: OrderStatus.IN_PROGRESS,
+      address: input.address,
+      lat: input.lat,
+      lng: input.lng,
+      lockerId: input.lockerId,
+      lockerSlot: input.lockerSlot,
+    },
+  })
+
+  return {
+    id: record.id,
+    userId: record.userId,
+    status: record.status as OrderStatus,
+    address: record.address,
+    coordinates: Coordinates.create(record.lat, record.lng),
+    lockerId: LockerId.create(record.lockerId),
+    lockerSlot: record.lockerSlot,
+    accessCode: parseAccessCode(record.accessCode),
   }
 }
 
@@ -125,6 +150,7 @@ const setAccessCode = async (
 export const prismaOrderRepository: OrderRepository = {
   list,
   listByUserId,
+  create,
   find,
   updateStatus,
   setAccessCode,
