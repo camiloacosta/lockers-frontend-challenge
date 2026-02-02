@@ -1,3 +1,4 @@
+import Link from "next/link"
 import dayjs from "dayjs"
 import relativeTime from "dayjs/plugin/relativeTime"
 
@@ -37,25 +38,27 @@ export async function ClientOrderListScreen() {
   return (
     <ul className="space-y-3">
       {orders.map((order) => (
-        <li
-          key={order.id}
-          className="rounded-md border px-3 py-2 text-sm flex justify-between items-start"
-        >
-          <div className="flex flex-col">
-            <p className="font-medium">{order.address}</p>
-            <p className="text-muted-foreground text-xs mt-0.5">
-              {formatCreatedAt(order.createdAt)}
-            </p>
-          </div>
-          <span
-            className={cn(
-              "inline-block mt-1.5 text-xs font-medium rounded-sm bg-muted px-2 py-0.5",
-              statusColors[order.status],
-            )}
-            aria-label={`Status: ${statusLabels[order.status]}`}
+        <li key={order.id} className="rounded-md border px-3 py-2 text-sm flex">
+          <Link
+            className="flex justify-between items-start flex-1"
+            href={`/orders/${order.id}`}
           >
-            {statusLabels[order.status]}
-          </span>
+            <div className="flex flex-col">
+              <p className="font-medium">{order.address}</p>
+              <p className="text-muted-foreground text-xs mt-0.5">
+                {formatCreatedAt(order.createdAt)}
+              </p>
+            </div>
+            <span
+              className={cn(
+                "inline-block mt-1.5 text-xs font-medium rounded-sm bg-muted px-2 py-0.5",
+                statusColors[order.status],
+              )}
+              aria-label={`Status: ${statusLabels[order.status]}`}
+            >
+              {statusLabels[order.status]}
+            </span>
+          </Link>
         </li>
       ))}
     </ul>
