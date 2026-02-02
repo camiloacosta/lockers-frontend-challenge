@@ -8,7 +8,7 @@ import { actionError, actionSuccess } from "@/lib/action-response"
 import { getSession } from "@/lib/session"
 import { normalizeZodErrors } from "@/lib/zod-errors"
 
-const createOrderSchema = z.object({
+export const createOrderSchema = z.object({
   address: z.string().trim().min(1, "Address is required"),
   lat: z.coerce
     .number()

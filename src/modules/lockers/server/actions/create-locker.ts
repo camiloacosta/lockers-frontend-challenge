@@ -7,7 +7,7 @@ import { getAppContext } from "@/infra/get-app-context"
 import { actionError, actionSuccess } from "@/lib/action-response"
 import { normalizeZodErrors } from "@/lib/zod-errors"
 
-const createLockerSchema = z.object({
+export const createLockerSchema = z.object({
   name: z.string().trim().min(1, "Name is required"),
   address: z.string().trim().min(1, "Address is required"),
   coordinates: z.object({
