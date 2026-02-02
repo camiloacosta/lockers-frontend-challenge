@@ -25,6 +25,7 @@ Next.js 16 (App Router), React 19, TypeScript, Tailwind 4, shadcn/ui, React Hook
 - [Module folder structure](docs/adr/0006-module-folder-structure.md)
 - [Shared inside modules](docs/adr/0007-shared-inside-modules.md)
 - [ui/components vs ui/screens](docs/adr/0012-ui-components-vs-screens.md)
+- [Routing and protected routes](docs/guides/routing.md)
 
 ## 04 - Code Style
 
