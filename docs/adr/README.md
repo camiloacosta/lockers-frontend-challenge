@@ -51,6 +51,7 @@ Each ADR uses this structure:
 | 0014 | [0014-prisma-over-drizzle-typeorm.md](0014-prisma-over-drizzle-typeorm.md) | Prisma over Drizzle and TypeORM                          |
 | 0015 | [0015-testing-strategy.md](0015-testing-strategy.md)                       | Testing strategy                                         |
 | 0016 | [0016-single-session-cookie.md](0016-single-session-cookie.md)             | Single session cookie (no simultaneous client and admin) |
+| 0017 | [0017-dayjs-for-dates.md](0017-dayjs-for-dates.md)                         | dayjs for date formatting and manipulation               |
 
 ## Related guides
 

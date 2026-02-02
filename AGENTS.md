@@ -6,9 +6,9 @@ IMPORTANT: Prefer retrieval-led reasoning. Link to docs and ADRs for details.
 
 ## 01 - Stack
 
-Next.js 16 (App Router), React 19, TypeScript, Tailwind 4, shadcn/ui, React Hook Form, Zod, JWT (jose)
+Next.js 16 (App Router), React 19, TypeScript, Tailwind 4, shadcn/ui, React Hook Form, Zod, JWT (jose), dayjs (dates)
 
-- [Why Next.js](docs/adr/0001-why-next.md) | [Why shadcn](docs/adr/0004-why-shadcn.md) | [JWT & jose](docs/adr/0005-jwt-cookies-jose.md) | [Prisma](docs/adr/0014-prisma-over-drizzle-typeorm.md)
+- [Why Next.js](docs/adr/0001-why-next.md) | [Why shadcn](docs/adr/0004-why-shadcn.md) | [JWT & jose](docs/adr/0005-jwt-cookies-jose.md) | [Prisma](docs/adr/0014-prisma-over-drizzle-typeorm.md) | [dayjs for dates](docs/adr/0017-dayjs-for-dates.md)
 
 ## 02 - Commands
 
