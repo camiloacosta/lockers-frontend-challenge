@@ -1,8 +1,9 @@
+import { vi } from "vitest"
+
 import { getAppContext } from "@/infra/get-app-context"
-import type { AppContext } from "@/modules/shared/types"
 import type { LockerRepository } from "@/modules/lockers/contracts"
 import type { OrderRepository } from "@/modules/orders/contracts"
-import { vi } from "vitest"
+import type { AppContext } from "@/modules/shared/types"
 
 /**
  * Creates a mock OrderRepository with vi.fn() for each method.
@@ -11,6 +12,8 @@ import { vi } from "vitest"
 export function createMockOrderRepository(): OrderRepository {
   return {
     list: vi.fn(),
+    listByUserId: vi.fn(),
+    create: vi.fn(),
     find: vi.fn(),
     updateStatus: vi.fn(),
     setAccessCode: vi.fn(),
