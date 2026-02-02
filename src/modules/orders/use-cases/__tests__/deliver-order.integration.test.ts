@@ -1,8 +1,8 @@
+import { buildTestAppContext } from "@test-utils/app-context"
 import { describe, expect, it } from "vitest"
 
 import { db } from "@/infra/db"
 import { Coordinates } from "@/modules/shared/value-objects"
-import { buildTestAppContext } from "@test-utils/app-context"
 import { OrderId, OrderStatus } from "../../domain"
 import { deliverOrder } from "../deliver-order"
 
@@ -26,7 +26,7 @@ describe("deliverOrder (integration)", () => {
         lng: -74.1,
         locker: { connect: { id: locker.id.value } },
         lockerSlot: 1,
-        accessCode: "000000", // placeholder; deliverOrder will set the real code
+        accessCode: null, // in progress orders don't have an access code
       },
     })
 
