@@ -4,8 +4,8 @@ import { redirect } from "next/navigation"
 import { z } from "zod"
 
 import { actionError } from "@/lib/action-response"
-import { normalizeZodErrors } from "@/lib/zod-errors"
 import { createSession } from "@/lib/session"
+import { normalizeZodErrors } from "@/lib/zod-errors"
 import { UserRole } from "@/modules/shared/types"
 
 const adminLoginSchema = z.object({
@@ -25,7 +25,6 @@ export async function adminLogin(_: unknown, formData: FormData) {
   await createSession({
     userId: username,
     role: UserRole.ADMIN,
-    path: "/admin",
   })
 
   redirect("/admin")

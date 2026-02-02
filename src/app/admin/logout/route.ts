@@ -3,6 +3,6 @@ import { redirect } from "next/navigation"
 import { deleteSession } from "@/lib/session"
 
 export async function GET() {
-  await deleteSession({ path: "/admin" })
+  await deleteSession()
   redirect("/admin/login")
 }

@@ -5,6 +5,7 @@ import { z } from "zod"
 import { Session, UserRole } from "@/modules/shared/types"
 
 const COOKIE_NAME = "rappi_session"
+const SESSION_COOKIE_PATH = "/"
 const SESSION_VERSION = 1
 const DEFAULT_MAX_AGE_SECONDS = 7 * 24 * 60 * 60 // 7 days
 
@@ -58,7 +59,6 @@ export async function hasRole(role: UserRole) {
 export interface CreateSessionInput {
   userId: string
   role: UserRole
-  path: string
 }
 
 export async function createSession(input: CreateSessionInput): Promise<void> {
@@ -70,7 +70,7 @@ export async function createSession(input: CreateSessionInput): Promise<void> {
       : DEFAULT_MAX_AGE_SECONDS
   const exp = Math.floor(Date.now() / 1000) + maxAge
 
-  const { userId, role, path } = input
+  const { userId, role } = input
 
   const token = await new SignJWT({
     uid: userId,
@@ -87,16 +87,12 @@ export async function createSession(input: CreateSessionInput): Promise<void> {
     httpOnly: true,
     secure: process.env.NODE_ENV === "production",
     sameSite: "lax",
-    path,
+    path: SESSION_COOKIE_PATH,
     maxAge,
   })
 }
 
-export interface DeleteSessionInput {
-  path: string
-}
-
-export async function deleteSession(input: DeleteSessionInput): Promise<void> {
+export async function deleteSession(): Promise<void> {
   const cookieStore = await cookies()
-  cookieStore.set(COOKIE_NAME, "", { maxAge: 0, path: input.path })
+  cookieStore.set(COOKIE_NAME, "", { maxAge: 0, path: SESSION_COOKIE_PATH })
 }
