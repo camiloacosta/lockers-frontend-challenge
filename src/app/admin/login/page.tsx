@@ -4,7 +4,7 @@ import { redirect } from "next/navigation"
 
 import { getSession } from "@/lib/session"
 import { adminLogin } from "@/modules/auth/server/actions/admin-login"
-import { LoginForm } from "@/modules/shared/ui"
+import { AdminLoginForm } from "@/modules/shared/ui"
 
 export default async function AdminLoginPage() {
   const session = await getSession()
@@ -12,7 +12,7 @@ export default async function AdminLoginPage() {
 
   return (
     <div className="flex min-h-screen items-center justify-center">
-      <LoginForm action={adminLogin} />
+      <AdminLoginForm action={adminLogin} />
     </div>
   )
 }

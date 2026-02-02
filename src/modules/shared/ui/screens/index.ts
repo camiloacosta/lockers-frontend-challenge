@@ -1,5 +1,6 @@
+export { AdminLoginForm } from "./admin-login-form"
 export { AppSidebar } from "./app-sidebar"
-export { LoginForm } from "./login-form"
-export type { LoginFormProps } from "./login-form"
+export { ClientLoginForm } from "./client-login-form"
+export type { LoginFormProps } from "../components/login-form"
 export { NavMain } from "./nav-projects"
 export { NavUser } from "./nav-user"
