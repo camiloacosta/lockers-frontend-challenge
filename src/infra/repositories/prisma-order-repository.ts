@@ -1,12 +1,12 @@
+import { LockerId } from "@/modules/lockers/domain"
 import { OrderRepository } from "@/modules/orders/contracts"
-import type { OrderListItem } from "@/modules/orders/types"
 import {
   AccessCode,
   Order,
   OrderId,
   OrderStatus,
 } from "@/modules/orders/domain"
-import { LockerId } from "@/modules/lockers/domain"
+import type { OrderListItem } from "@/modules/orders/types"
 import { Coordinates } from "@/modules/shared/value-objects"
 import { db } from "../db"
 
@@ -20,6 +20,7 @@ type OrderWithLockerRow = {
   lockerId: string
   lockerSlot: number
   accessCode: string | null
+  createdAt: Date
   locker: { name: string }
 }
 
@@ -36,6 +37,7 @@ const toOrderListItem = (from: OrderWithLockerRow): OrderListItem => {
     lockerName: from.locker.name,
     lockerSlot: from.lockerSlot,
     status: from.status as OrderStatus,
+    createdAt: from.createdAt,
   }
 }
 
@@ -54,6 +56,20 @@ const toDomainOrder = (from: OrderWithLockerRow): Order => {
 
 const list = async (): Promise<OrderListItem[]> => {
   const records = await db.order.findMany({
+    include: {
+      locker: true,
+    },
+    orderBy: {
+      createdAt: "desc",
+    },
+  })
+
+  return records.map(toOrderListItem)
+}
+
+const listByUserId = async (userId: string): Promise<OrderListItem[]> => {
+  const records = await db.order.findMany({
+    where: { userId },
     include: {
       locker: true,
     },
@@ -108,6 +124,7 @@ const setAccessCode = async (
 
 export const prismaOrderRepository: OrderRepository = {
   list,
+  listByUserId,
   find,
   updateStatus,
   setAccessCode,

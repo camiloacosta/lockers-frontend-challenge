@@ -7,4 +7,5 @@ export interface OrderListItem {
   lockerName: string
   lockerSlot: number
   status: OrderStatus
+  createdAt: Date
 }
