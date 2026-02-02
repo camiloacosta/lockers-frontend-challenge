@@ -22,4 +22,5 @@ export interface Order {
   lockerId: LockerId
   lockerSlot: number
   accessCode: AccessCode | null
+  createdAt: Date
 }

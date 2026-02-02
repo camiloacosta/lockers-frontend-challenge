@@ -51,6 +51,7 @@ const toDomainOrder = (from: OrderWithLockerRow): Order => {
     lockerId: LockerId.create(from.lockerId),
     lockerSlot: from.lockerSlot,
     accessCode: parseAccessCode(from.accessCode),
+    createdAt: from.createdAt,
   }
 }
 
@@ -76,6 +77,7 @@ const create = async (input: CreateOrderInput): Promise<Order> => {
     lockerId: LockerId.create(record.lockerId),
     lockerSlot: record.lockerSlot,
     accessCode: parseAccessCode(record.accessCode),
+    createdAt: record.createdAt,
   }
 }
 

@@ -1,10 +1,9 @@
+import { buildMockAppContext } from "@test-utils/app-context"
 import { describe, expect, it, vi } from "vitest"
 
 import { LockerId } from "@/modules/lockers/domain"
 import { Coordinates } from "@/modules/shared/value-objects"
-import { buildMockAppContext } from "@test-utils/app-context"
-import { AccessCode, OrderId, OrderStatus } from "../../domain"
-import type { Order } from "../../domain"
+import { AccessCode, OrderId, OrderStatus, type Order } from "../../domain"
 import { deliverOrder } from "../deliver-order"
 
 const ORDER_ID_UUID = "550e8400-e29b-41d4-a716-446655440001"
@@ -20,6 +19,7 @@ function createOrder(overrides: Partial<Order> = {}): Order {
     lockerId: LockerId.create(LOCKER_ID_UUID),
     lockerSlot: 1,
     accessCode: null,
+    createdAt: new Date(),
     ...overrides,
   }
 }
