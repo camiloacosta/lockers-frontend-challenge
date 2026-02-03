@@ -1,3 +1,5 @@
+import { redirect } from "next/navigation"
+
 export default async function AdminPage() {
-  return null
+  return redirect("/admin/lockers")
 }
