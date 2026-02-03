@@ -1,3 +1,4 @@
+export * from "./actions/complete-order"
 export * from "./actions/create-order"
 export * from "./actions/deliver-order"
 export * from "./queries/get-client-order"
