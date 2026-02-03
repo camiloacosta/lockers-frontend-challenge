@@ -7,6 +7,8 @@ import { getAppContext } from "@/infra/get-app-context"
 import { actionError, actionSuccess } from "@/lib/action-response"
 import { getSession } from "@/lib/session"
 import { normalizeZodErrors } from "@/lib/zod-errors"
+import { LockerId } from "@/modules/lockers/domain"
+import { getNextFreeSlot } from "@/modules/lockers/use-cases/get-next-free-slot"
 
 const createOrderSchema = z.object({
   address: z.string().trim().min(1, "Address is required"),
@@ -45,13 +47,25 @@ export async function createOrderAction(
   }
 
   const ctx = await getAppContext()
+
+  const lockerSlot = await getNextFreeSlot(
+    ctx,
+    LockerId.create(result.data.lockerId),
+  )
+
+  if (!lockerSlot) {
+    return actionError({
+      lockerId: "Sorry, this locker is full. Please select another locker.",
+    })
+  }
+
   const order = await ctx.orderRepository.create({
     userId: session.userId,
     address: result.data.address,
     lat: result.data.lat,
     lng: result.data.lng,
     lockerId: result.data.lockerId,
-    lockerSlot: 0,
+    lockerSlot,
   })
 
   revalidatePath("/orders")

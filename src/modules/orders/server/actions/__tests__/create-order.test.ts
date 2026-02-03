@@ -1,3 +1,7 @@
+import {
+  createMockLockerRepository,
+  createMockOrderRepository,
+} from "@test-utils/app-context"
 import { describe, expect, it, vi } from "vitest"
 
 import { getSession } from "@/lib/session"
@@ -52,7 +56,16 @@ describe("createOrderAction", () => {
     vi.mocked(getSession).mockResolvedValue({ userId: "user-1" } as never)
     const { getAppContext } = await import("@/infra/get-app-context")
     vi.mocked(getAppContext).mockResolvedValue({
+      lockerRepository: {
+        ...createMockLockerRepository(),
+        get: vi.fn().mockResolvedValue({
+          id: { value: "locker-123" },
+          slots: 10,
+          occupiedSlots: new Set(),
+        }),
+      },
       orderRepository: {
+        ...createMockOrderRepository(),
         create: vi.fn().mockResolvedValue({ id: "order-123" }),
       },
     } as never)
@@ -62,6 +75,31 @@ describe("createOrderAction", () => {
     expect(result.ok).toBe(true)
     if (result.ok) {
       expect(result.data.orderId).toBe("order-123")
+    }
+  })
+
+  it("returns error when locker has no more room", async () => {
+    vi.mocked(getSession).mockResolvedValue({ userId: "user-1" } as never)
+    const { getAppContext } = await import("@/infra/get-app-context")
+    vi.mocked(getAppContext).mockResolvedValue({
+      lockerRepository: {
+        ...createMockLockerRepository(),
+        get: vi.fn().mockResolvedValue({
+          id: { value: validPayload.lockerId },
+          slots: 5,
+          occupiedSlots: new Set([1, 2, 3, 4, 5]),
+        }),
+      },
+      orderRepository: createMockOrderRepository(),
+    } as never)
+
+    const result = await createOrderAction(null, formDataFrom())
+
+    expect(result.ok).toBe(false)
+    if (!result.ok) {
+      expect(result.errors.lockerId).toBe(
+        "Sorry, this locker is full. Please select another locker.",
+      )
     }
   })
 
