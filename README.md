@@ -76,6 +76,6 @@ Then open in your browser:
 ## Testing
 
 - **Unit and integration tests** (Vitest): `npm run test` (watch) or `npm run test:run` (single run). Integration tests use [Testcontainers](https://node.testcontainers.org/) with a real Postgres container, so **Docker must be running** when you run the full suite.
-- **E2E tests** (Playwright): `npm run test:e2e`. Playwright starts the dev server automatically unless one is already running.
+- **E2E tests** (Playwright): `npm run test:e2e`. Ensure the database is running first (e.g. `docker compose up -d` and `npm run db:migrate`). Playwright starts the dev server automatically unless one is already running.
 
 Test utilities (mock app context, mock repositories, Testcontainers Postgres setup) live under `tests/utils/` and `tests/setup/`. Tests import shared helpers via the `@test-utils` alias. Unit tests are colocated in `__tests__/` folders next to the code they test; E2E specs live in `e2e/`. See [docs/adr/0015-testing-strategy.md](docs/adr/0015-testing-strategy.md) for the full testing strategy.
