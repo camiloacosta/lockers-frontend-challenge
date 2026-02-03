@@ -2,6 +2,7 @@
 
 import { Fragment, useState } from "react"
 import Link from "next/link"
+import { useRouter } from "next/navigation"
 import dayjs from "dayjs"
 import {
   ArrowLeftIcon,
@@ -9,8 +10,6 @@ import {
   CheckCircleIcon,
   ChevronUpIcon,
   LucideIcon,
-  Package2Icon,
-  PackageIcon,
   PackageSearchIcon,
 } from "lucide-react"
 
@@ -27,12 +26,7 @@ import {
   OrderDetailStepCircle,
   OrderDetailStepConnector,
 } from "../components/order-detail-step"
-
-const statusMessages: Record<OrderStatus, string> = {
-  [OrderStatus.IN_PROGRESS]: "Your order is in progress",
-  [OrderStatus.DELIVERED]: "Delivered to locker",
-  [OrderStatus.COMPLETED]: "Completed",
-}
+import { UnlockOrderDialog } from "./unlock-order-dialog"
 
 const steps: {
   status: OrderStatus
@@ -71,9 +65,14 @@ interface ClientOrderDetailScreenProps {
 export function ClientOrderDetailScreen({
   order,
 }: ClientOrderDetailScreenProps) {
+  const router = useRouter()
   const [sheetOpen, setSheetOpen] = useState(false)
   const currentStep = getStepIndex(order.status)
   const { title, message } = steps[currentStep]
+  const canUnlock =
+    order.status === OrderStatus.DELIVERED &&
+    order.accessCode != null &&
+    order.accessCode !== ""
 
   return (
     <div className="flex flex-col min-h-[calc(100vh-(--spacing(12)))] gap-4">
@@ -110,7 +109,14 @@ export function ClientOrderDetailScreen({
         aria-label="Map"
       />
 
-      <div className="sticky bottom-0 left-0 right-0 pt-4 bg-background">
+      <div className="sticky bottom-0 left-0 right-0 flex flex-col gap-2 pt-4 bg-background">
+        {canUnlock && (
+          <UnlockOrderDialog
+            orderId={order.id}
+            accessCode={order.accessCode ?? ""}
+            onSuccess={() => router.refresh()}
+          />
+        )}
         <button
           type="button"
           onClick={() => setSheetOpen(true)}
@@ -152,14 +158,6 @@ export function ClientOrderDetailScreen({
                 {dayjs(order.createdAt).format("MMM D, YYYY [at] h:mm A")}
               </p>
             </div>
-            {order.accessCode != null && order.accessCode !== "" && (
-              <div>
-                <p className="text-sm font-medium text-muted-foreground">
-                  Access code
-                </p>
-                <p className="text-base font-mono">{order.accessCode}</p>
-              </div>
-            )}
           </div>
         </SheetContent>
       </Sheet>
