@@ -1,5 +1,5 @@
-import { Coordinates } from "@/modules/shared/value-objects"
 import { LockerId } from "@/modules/lockers/domain"
+import { Coordinates } from "@/modules/shared/value-objects"
 
 export interface Locker {
   id: LockerId
@@ -7,4 +7,5 @@ export interface Locker {
   address: string
   coordinates: Coordinates
   slots: number
+  occupiedSlots: Set<number>
 }

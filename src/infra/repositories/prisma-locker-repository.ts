@@ -7,13 +7,19 @@ import { Coordinates } from "@/modules/shared/value-objects"
 import { db } from "../db"
 import { Locker as PrismaLocker } from "../prisma/generated/prisma/client"
 
-const toDomain = (from: PrismaLocker): Locker => {
+const OCCUPIED_SLOT_ORDER_STATUSES = ["IN_PROGRESS", "DELIVERED"] as const
+
+const toDomain = (
+  from: PrismaLocker,
+  occupiedSlots = new Set<number>(),
+): Locker => {
   return {
     id: LockerId.create(from.id),
     name: from.name,
     address: from.address,
     coordinates: Coordinates.create(from.lat, from.lng),
     slots: from.slots,
+    occupiedSlots,
   }
 }
 
@@ -36,9 +42,20 @@ const list = async () => {
     orderBy: {
       createdAt: "asc",
     },
+    include: {
+      orders: {
+        where: {
+          status: { in: [...OCCUPIED_SLOT_ORDER_STATUSES] },
+        },
+        select: { lockerSlot: true },
+      },
+    },
   })
 
-  return records.map(toDomain)
+  return records.map((record) => {
+    const occupiedSlots = new Set(record.orders.map((o) => o.lockerSlot))
+    return toDomain(record, occupiedSlots)
+  })
 }
 
 const get = async (id: LockerId) => {
@@ -46,9 +63,19 @@ const get = async (id: LockerId) => {
     where: {
       id: id.value,
     },
+    include: {
+      orders: {
+        where: {
+          status: { in: [...OCCUPIED_SLOT_ORDER_STATUSES] },
+        },
+        select: { lockerSlot: true },
+      },
+    },
   })
 
-  return record ? toDomain(record) : null
+  if (!record) return null
+  const occupiedSlots = new Set(record.orders.map((o) => o.lockerSlot))
+  return toDomain(record, occupiedSlots)
 }
 
 export const prismaLockerRepository: LockerRepository = {
