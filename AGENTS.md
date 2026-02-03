@@ -36,6 +36,7 @@ Next.js 16 (App Router), React 19, TypeScript, Tailwind 4, shadcn/ui, React Hook
 - `ActionResponse<TData, TErrors>` – [ADR 0010](docs/adr/0010-action-response-helper.md)
 - `cn()` for conditional classes; Zod for validation
 - JWT sessions in HTTP-only cookies – [ADR 0005](docs/adr/0005-jwt-cookies-jose.md) | [Single session cookie](docs/adr/0016-single-session-cookie.md)
+- Client-side polling: GET API route + `fetch` (not server action in a loop) – [ADR 0019](docs/adr/0019-client-polling-get-api-route.md)
 - Barrel files: `index.ts` in subfolders (domain/, ui/), not module root
 
 ### Data Transfer

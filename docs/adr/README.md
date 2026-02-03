@@ -53,6 +53,7 @@ Each ADR uses this structure:
 | 0016 | [0016-single-session-cookie.md](0016-single-session-cookie.md)               | Single session cookie (no simultaneous client and admin) |
 | 0017 | [0017-dayjs-for-dates.md](0017-dayjs-for-dates.md)                           | dayjs for date formatting and manipulation               |
 | 0018 | [0018-lockers-distance-sort-in-app.md](0018-lockers-distance-sort-in-app.md) | Lockers distance sort in application (not in DB)         |
+| 0019 | [0019-client-polling-get-api-route.md](0019-client-polling-get-api-route.md) | Client-side polling via GET API route                    |
 
 ## Related guides
 

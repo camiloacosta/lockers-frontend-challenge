@@ -26,6 +26,7 @@ import {
   OrderDetailStepCircle,
   OrderDetailStepConnector,
 } from "../components/order-detail-step"
+import { useOrderDetailWithPolling } from "../hooks/use-order-detail-with-polling"
 import { UnlockOrderDialog } from "./unlock-order-dialog"
 
 const steps: {
@@ -63,10 +64,11 @@ interface ClientOrderDetailScreenProps {
 }
 
 export function ClientOrderDetailScreen({
-  order,
+  order: initialOrder,
 }: ClientOrderDetailScreenProps) {
   const router = useRouter()
   const [sheetOpen, setSheetOpen] = useState(false)
+  const order = useOrderDetailWithPolling(initialOrder.id, initialOrder)
   const currentStep = getStepIndex(order.status)
   const { title, message } = steps[currentStep]
   const canUnlock =
