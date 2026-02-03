@@ -57,6 +57,7 @@ Next.js 16 (App Router), React 19, TypeScript, Tailwind 4, shadcn/ui, React Hook
 ### Testing
 
 - [Testing strategy](docs/adr/0015-testing-strategy.md) – Vitest (unit + integration), Playwright (E2E), Testcontainers (Postgres), `tests/utils/` and `tests/setup/`, `@test-utils` alias
+- [Testing guide](docs/guides/testing.md) – Vitest environment (node vs happy-dom), testing React hooks with `@vitest-environment happy-dom`
 
 ## 06 - Reference
 

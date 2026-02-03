@@ -9,3 +9,4 @@ How-to guides and conventions for the Rappi Lockers project. For architectural d
 | [forms.md](forms.md)                                   | React Hook Form, Zod, field pattern, Server Actions with FormData |
 | [repository-conventions.md](repository-conventions.md) | Naming and locations for repositories and contracts               |
 | [routing.md](routing.md)                               | Protected routes in route groups, login outside, adding routes    |
+| [testing.md](testing.md)                               | Vitest environment (node vs happy-dom), testing React hooks       |

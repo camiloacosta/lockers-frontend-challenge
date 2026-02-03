@@ -47,6 +47,8 @@
   },
   "devDependencies": {
     "@ianvs/prettier-plugin-sort-imports": "^4.7.0",
+    "@testing-library/react": "^16.0.0",
+    "happy-dom": "^15.0.0",
     "@playwright/test": "^1.58.1",
     "@tailwindcss/postcss": "^4",
     "@testcontainers/postgresql": "^11.11.0",
