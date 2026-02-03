@@ -66,7 +66,7 @@ export function CreateOrderForm() {
     const result = await createOrderAction(null, formData)
 
     if (result.ok) {
-      router.push("/orders")
+      router.push(`/orders/${result.data.orderId}`)
       return
     }
 
