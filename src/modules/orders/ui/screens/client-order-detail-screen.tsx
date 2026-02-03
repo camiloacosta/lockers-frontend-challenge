@@ -77,7 +77,7 @@ export function ClientOrderDetailScreen({
     order.accessCode !== ""
 
   return (
-    <div className="flex flex-col min-h-[calc(100vh-(--spacing(12)))] gap-4">
+    <div className="flex flex-col min-h-client-order-detail-screen gap-4">
       <header className="flex items-center gap-4 shrink-0 pb-4">
         <Button variant="ghost" size="icon" asChild aria-label="Back to orders">
           <Link href="/orders">

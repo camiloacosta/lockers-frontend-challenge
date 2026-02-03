@@ -4,6 +4,8 @@
 @custom-variant dark (&:is(.dark *));
 
 @theme inline {
+  --height-client-app-header: 3.5rem;
+  --height-client-order-detail-screen: calc(100vh - var(--height-client-app-header) - 3rem);
   --radius-sm: calc(var(--radius) - 4px);
   --radius-md: calc(var(--radius) - 2px);
   --radius-lg: var(--radius);
