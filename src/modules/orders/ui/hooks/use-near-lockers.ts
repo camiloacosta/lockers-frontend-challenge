@@ -1,6 +1,6 @@
 "use client"
 
-import { useEffect, useState } from "react"
+import { useCallback, useEffect, useState } from "react"
 
 import {
   getLockersNear,
@@ -10,26 +10,48 @@ import {
 export function useNearLockers({ lat, lng }: { lat: number; lng: number }): {
   lockers: LockerItemWithDistance[]
   loading: boolean
+  refetch: () => void
 } {
   const [lockers, setLockers] = useState<LockerItemWithDistance[]>([])
   const [loading, setLoading] = useState(false)
 
-  useEffect(() => {
-    if (lat === 0 && lng === 0) return
-
-    let cancelled = false
+  // @todo find a way to implement a cancellation token
+  const fetchLockers = useCallback(() => {
+    if (lat === 0 && lng === 0) return []
     setLoading(true)
-    getLockersNear(lat, lng)
+
+    return getLockersNear(lat, lng)
       .then((data) => {
-        if (!cancelled) setLockers(data)
+        return data
       })
       .finally(() => {
-        if (!cancelled) setLoading(false)
+        setLoading(false)
       })
+  }, [lat, lng])
+
+  const refetch = useCallback(async () => {
+    const data = await fetchLockers()
+    setLockers(data)
+  }, [fetchLockers])
+
+  useEffect(() => {
+    let cancelled = false
+
+    const asyncFetch = async () => {
+      try {
+        const data = await fetchLockers()
+        if (!cancelled) setLockers(data)
+      } finally {
+        if (cancelled) setLoading(true)
+      }
+    }
+
+    asyncFetch()
+
     return () => {
       cancelled = true
     }
-  }, [lat, lng])
+  }, [fetchLockers])
 
-  return { lockers, loading }
+  return { lockers, loading, refetch }
 }

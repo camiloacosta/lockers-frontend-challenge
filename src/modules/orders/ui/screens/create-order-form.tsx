@@ -9,6 +9,7 @@ import { Button, Separator } from "@/modules/shared/ui"
 import { createOrderAction } from "../../server"
 import { CreateOrderLocationSection } from "../components/create-order-location-section"
 import { CreateOrderLockerSection } from "../components/create-order-locker-section"
+import { useNearLockers } from "../hooks/use-near-lockers"
 
 export const createOrderFormSchema = z.object({
   address: z.string().trim().min(1, "Address is required"),
@@ -43,6 +44,18 @@ export function CreateOrderForm() {
   const lat = form.watch("lat")
   const lng = form.watch("lng")
 
+  const hasValidLocation =
+    typeof lat === "number" &&
+    !Number.isNaN(lat) &&
+    typeof lng === "number" &&
+    !Number.isNaN(lng)
+
+  const {
+    lockers,
+    loading: loadingNearLockers,
+    refetch: refetchNearLockers,
+  } = useNearLockers({ lat, lng })
+
   const onSubmit = form.handleSubmit(async (data) => {
     const formData = new FormData()
     formData.set("address", data.address)
@@ -64,6 +77,8 @@ export function CreateOrderForm() {
         form.setError(key as keyof CreateOrderFormValues, { message })
       }
     })
+
+    refetchNearLockers()
   })
 
   return (
@@ -94,7 +109,19 @@ export function CreateOrderForm() {
             distance.
           </p>
           <div className="pt-2">
-            <CreateOrderLockerSection lat={lat} lng={lng} />
+            {!hasValidLocation && (
+              <p className="text-sm text-muted-foreground">
+                Complete your location above first.
+              </p>
+            )}
+
+            {loadingNearLockers && (
+              <p className="text-sm text-muted-foreground">Loading lockers…</p>
+            )}
+
+            {lockers.length > 0 && (
+              <CreateOrderLockerSection lockers={lockers} />
+            )}
           </div>
         </section>
 

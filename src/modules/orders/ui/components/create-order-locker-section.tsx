@@ -2,16 +2,14 @@
 
 import { Controller, useFormContext } from "react-hook-form"
 
+import { LockerItemWithDistance } from "@/modules/lockers/server"
 import { Field, FieldError, FieldLegend, FieldSet } from "@/modules/shared/ui"
-import { useNearLockers } from "../hooks/use-near-lockers"
 import { CreateOrderFormValues } from "../screens/create-order-form"
 
 export function CreateOrderLockerSection({
-  lat,
-  lng,
+  lockers,
 }: {
-  lat: number
-  lng: number
+  lockers: LockerItemWithDistance[]
 }) {
   const form = useFormContext<CreateOrderFormValues>()
   if (!form) {
@@ -19,26 +17,6 @@ export function CreateOrderLockerSection({
       "CreateOrderLocationSection must be used within a FormProvider" +
         "Wrap your form content with <FormProvider {...form}> from 'react-hook-form'.",
     )
-  }
-
-  const { lockers, loading } = useNearLockers({ lat, lng })
-
-  const hasValidLocation =
-    typeof lat === "number" &&
-    !Number.isNaN(lat) &&
-    typeof lng === "number" &&
-    !Number.isNaN(lng)
-
-  if (!hasValidLocation) {
-    return (
-      <p className="text-sm text-muted-foreground">
-        Complete your location above first.
-      </p>
-    )
-  }
-
-  if (loading) {
-    return <p className="text-sm text-muted-foreground">Loading lockers…</p>
   }
 
   if (lockers.length === 0) {
